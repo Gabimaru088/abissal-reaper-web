@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abissal Reaper - Comunidad Gaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-purple: #2D1B69;
+            --medium-purple: #4A2F8C;
+            --light-purple: #8B5FBF;
+            --accent-purple: #6D3FB5;
+            --text-light: #E2D9F3;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark-purple) 0%, #1A103F 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 30px 0;
+            text-align: center;
+            background: rgba(45, 27, 105, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--light-purple);
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: var(--light-purple);
+            margin-bottom: 5px;
+        }
+        
+        .logo-text {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--light-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(139, 95, 191, 0.5);
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(74, 47, 140, 0.4) 0%, rgba(45, 27, 105, 0) 70%);
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+        }
+        
+        .discord-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--light-purple) 0%, var(--accent-purple) 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 95, 191, 0.4);
+            margin-top: 20px;
+        }
+        
+        .discord-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 95, 191, 0.6);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: var(--light-purple);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--light-purple);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(74, 47, 140, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 95, 191, 0.3);
+        }
+        
+        .about-text h3 {
+            color: var(--light-purple);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .user-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(45, 27, 105, 0.5);
+            border-radius: 10px;
+            border-left: 4px solid var(--light-purple);
+        }
+        
+        .user-info p {
+            margin-bottom: 10px;
+        }
+        
+        /* Games Section */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background: rgba(74, 47, 140, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(139, 95, 191, 0.3);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--light-purple);
+        }
+        
+        .game-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        /* Rules Section */
+        .rules-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(74, 47, 140, 0.3);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 95, 191, 0.3);
+        }
+        
+        .rules-list {
+            list-style-type: none;
+        }
+        
+        .rules-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .rules-list li:before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: var(--light-purple);
+        }
+        
+        /* Events Section */
+        .events-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .event-item {
+            background: rgba(74, 47, 140, 0.3);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--light-purple);
+        }
+        
+        .event-date {
+            color: var(--light-purple);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background: rgba(74, 47, 140, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(139, 95, 191, 0.3);
+            overflow: hidden;
+        }
+        
+        .gallery-placeholder {
+            color: var(--light-purple);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(26, 16, 63, 0.9);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--light-purple);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-purple);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .logo-text {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="star">★</div>
+                <div class="logo-text">AR</div>
+            </div>
+            <p class="tagline">Comunidad de Videojuegos - Abissal Reaper</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Únete a Nuestra Comunidad Gaming</h1>
+            <p>Un espacio para gamers donde podrás encontrar compañeros para jugar, participar en eventos y formar parte de una comunidad activa y divertida.</p>
+            <a href="https://discord.gg/92fVHNnP" class="discord-btn" target="_blank">Unirse al Discord</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Abissal Reaper</h3>
+                    <p>Somos una comunidad de videojuegos dedicada a crear un espacio inclusivo y divertido para jugadores de todos los niveles. Nuestro servidor de Discord es el centro de operaciones donde organizamos partidas, eventos y compartimos nuestra pasión por los videojuegos.</p>
+                    <p>Únete a nosotros para experimentar la gaming community más acogedora, donde podrás encontrar compañeros para jugar a tus juegos favoritos y participar en emocionantes torneos y eventos.</p>
+                    
+                    <div class="user-info">
+                        <h3>Información del Fundador</h3>
+                        <p><strong>Nombre:</strong> Gabimaru</p>
+                        <p><strong>Cuenta de Discord:</strong> gabimaru_088</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games">
+        <div class="container">
+            <h2 class="section-title">Juegos Principales</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-icon">⛏️</div>
+                    <h3>Minecraft</h3>
+                    <p>Explora, construye y sobrevive en nuestro servidor de Minecraft con la comunidad.</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">🧱</div>
+                    <h3>Roblox</h3>
+                    <p>Disfruta de miles de experiencias diferentes en Roblox con amigos.</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-icon">🎮</div>
+                    <h3>Variedad de Juegos</h3>
+                    <p>También jugamos a muchos otros títulos según los intereses de la comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <div class="container">
+            <h2 class="section-title">Normas del Servidor</h2>
+            <div class="rules-container">
+                <ul class="rules-list">
+                    <li>Respeta a todos los miembros de la comunidad.</li>
+                    <li>No se permite el spam, flood o contenido inapropiado.</li>
+                    <li>Mantén las conversaciones en los canales adecuados.</li>
+                    <li>El lenguaje ofensivo, discriminatorio o de acoso no será tolerado.</li>
+                    <li>No compartas contenido protegido por derechos de autor.</li>
+                    <li>Disfruta y ayuda a crear un ambiente positivo para todos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+        <div class="container">
+            <h2 class="section-title">Eventos y Actividades</h2>
+            <div class="events-timeline">
+                <div class="event-item">
+                    <div class="event-date">Todos los fines de semana</div>
+                    <h3>Jornadas de Minecraft</h3>
+                    <p>Nos reunimos para construir, explorar y sobrevivir juntos en nuestro servidor de Minecraft.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">Una vez al mes</div>
+                    <h3>Torneos de Roblox</h3>
+                    <p>Competencias amistosas en diferentes juegos de Roblox con premios para los ganadores.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-date">Próximamente</div>
+                    <h3>Noches de Juegos Variados</h3>
+                    <p>Sesiones dedicadas a probar y disfrutar de nuevos juegos con la comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Galería</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <p>Próximamente</p>
+                        <p>Capturas de pantalla de nuestras partidas</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <p>Próximamente</p>
+                        <p>Momentos destacados de la comunidad</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <p>Próximamente</p>
+                        <p>Eventos y torneos</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <p>Próximamente</p>
+                        <p>Construcciones en Minecraft</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <div class="star">★</div>
+                <div class="logo-text">AR</div>
+            </div>
+            <p class="tagline">Abissal Reaper - Comunidad Gaming</p>
+            
+            <div class="footer-links">
+                <a href="https://discord.gg/92fVHNnP" target="_blank">Unirse al Discord</a>
+            </div>
+            
+            <p class="copyright">&copy; 2023 Abissal Reaper. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
